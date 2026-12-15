@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hostels and stays | Maya Rey</title>
+<meta name="description" content="Hostels, camps and guesthouses filmed by solo travel creator Maya Rey, across Asia, the Caucasus and Europe. Stay collabs for hostels and accommodations.">
+<meta property="og:title" content="Hostels and stays | Maya Rey">
+<meta property="og:description" content="16 stays filmed across 9 countries. Stay collabs for hostels and accommodations.">
+<meta property="og:image" content="https://mayarey.vercel.app/images/og-image.jpg?v=2">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FAF5F0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%239B1B30'/><text x='50' y='66' font-size='52' text-anchor='middle' fill='white' font-family='Georgia'>M</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/css/jsvectormap.min.css">
+<style>
+:root{--bg:#FAF5F0;--soft:#F1E2D8;--ink:#2B1A14;--band:#3A2419;--muted:#6B4E40;--accent:#9B1B30;--accent-dark:#7E1526;--line:#CDAE9A;--display:'Fraunces',Georgia,serif;--body:'DM Sans',system-ui,-apple-system,sans-serif;--max:1180px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+img{display:block;max-width:100%}
+a{color:var(--accent)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.meta{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.textlink{font-weight:700;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.site-header{position:sticky;top:0;z-index:20;background:rgba(250,245,240,.92);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-family:var(--display);font-size:24px;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.nav{display:flex;gap:28px;align-items:center;font-size:15px;font-weight:500}
+.nav a{color:var(--ink);text-decoration:none}
+.nav a:hover{color:var(--accent)}
+.nav .nav-cta{color:var(--accent);font-weight:700;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
+@media (max-width:520px){.nav .nav-back{display:none}}
+
+/* Hero + map */
+.hero{padding:28px 0 56px}
+.hero .wrap{display:grid;gap:32px;align-items:center}
+.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(40px,8vw,72px);line-height:1;letter-spacing:-.025em;margin:12px 0 18px}
+.hero-intro{color:var(--muted);max-width:520px}
+.stats{display:flex;flex-wrap:wrap;gap:20px 28px;margin-top:28px}
+.stats b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(36px,5.5vw,50px);line-height:.95;letter-spacing:-.03em;color:var(--accent)}
+.stats span{font-size:14px;font-weight:500}
+#map{height:clamp(300px,46vw,480px);background:var(--soft);border-radius:20px}
+.jvm-tooltip{font-family:var(--body);background:var(--ink);border-radius:8px;padding:6px 10px;font-size:14px}
+.jvm-zoom-btn{background:var(--ink);border-radius:6px}
+@media (min-width:900px){.hero .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+
+/* Section heads */
+.section{padding:72px 0}
+.section-head{display:grid;gap:12px;margin-bottom:28px;max-width:720px}
+.section-head h2{font-family:var(--display);font-weight:400;font-size:clamp(36px,7vw,56px);line-height:1.02;letter-spacing:-.02em}
+.section-head p{color:var(--muted);font-size:16px}
+
+/* Region chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.chips button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+
+/* Thumbnail grid */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 16px}
+@media (min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 22px}}
+.item{display:grid;gap:6px;align-content:start;scroll-margin-top:90px}
+.thumb{position:relative;display:block;border-radius:16px;overflow:hidden;background:#EAD9CC;isolation:isolate;margin-bottom:8px;transition:box-shadow .3s}
+.thumb img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.thumb::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(to top,rgba(43,26,20,.78),rgba(43,26,20,0));pointer-events:none}
+.thumb .place{position:absolute;left:14px;right:14px;bottom:12px;z-index:1;color:#fff;font-family:var(--display);font-size:clamp(20px,2.4vw,26px);line-height:1.05;letter-spacing:-.01em}
+.thumb .place small{display:block;font-family:var(--body);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.85;margin-top:4px}
+.thumb .watch{position:absolute;right:10px;top:10px;z-index:1;background:rgba(43,26,20,.78);color:#fff;font-size:12px;font-weight:700;letter-spacing:.04em;padding:6px 10px;border-radius:8px;opacity:0;transition:opacity .25s}
+.thumb:hover img{transform:scale(1.04)}
+.thumb:hover .watch,.thumb:focus-visible .watch{opacity:1}
+@media (hover:none){.thumb .watch{opacity:1}}
+.item.hit .thumb{box-shadow:0 0 0 4px var(--accent)}
+.item h3{font-size:17px;font-weight:700;line-height:1.25}
+.item .textlink{font-size:14px}
+
+/* Hostelworld band */
+.band{background:var(--band);color:var(--bg)}
+.band .section-head p{color:#E9D5C7}
+.band .eyebrow{color:#E8C9B6}
+.hw{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:760px){.hw{grid-template-columns:minmax(0,4fr) minmax(0,5fr);align-items:center}}
+.hw .thumb img{aspect-ratio:4/5}
+.hw-list{display:grid;gap:16px}
+.hw-card{display:block;text-decoration:none;color:var(--bg);border:1.5px solid rgba(232,201,182,.35);border-radius:16px;padding:22px}
+.hw-card:hover{border-color:#E8C9B6}
+.hw-card h3{font-family:var(--display);font-weight:400;font-size:26px;line-height:1.1;margin:6px 0 6px}
+.hw-card p{color:#E9D5C7;font-size:16px}
+.hw-card .textlink{display:inline-block;margin-top:10px;color:var(--bg);font-size:14px}
+.logos{display:flex;flex-wrap:wrap;align-items:center;gap:22px 34px;margin-top:40px}
+.logos img{width:auto;opacity:.9}
+
+/* Offer */
+.steps{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.steps div{border-top:1.5px solid var(--line);padding-top:16px}
+.steps h3{font-size:19px;margin-bottom:6px}
+.steps p{color:var(--muted);font-size:16px}
+
+/* Contact */
+.contact{background:#43211B;color:var(--bg);padding:84px 0 72px;text-align:center}
+.contact .wrap{display:grid;gap:20px;justify-items:center}
+.contact .eyebrow{color:#E8B9A8}
+.contact h2{font-family:var(--display);font-weight:400;font-size:clamp(40px,9vw,64px);line-height:1.02;letter-spacing:-.02em;max-width:760px}
+.contact p{font-size:18px;color:#E9D5C7;max-width:560px}
+.email{display:inline-block;color:var(--bg);font-family:var(--display);font-size:clamp(22px,6.4vw,40px);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px;margin:6px 0 12px;word-break:break-word}
+.socials{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 24px;font-size:15px;font-weight:700}
+.socials a{color:var(--bg);text-decoration:none;border-bottom:1.5px solid rgba(250,245,240,.45);padding-bottom:2px}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="/" class="logo">Maya Rey</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#work" class="nav-back">All work</a>
+      <a href="#contact" class="nav-cta">Work with me</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Hostels and stays</p>
+      <h1>Hostels, camps and guesthouses I've filmed</h1>
+      <p class="hero-intro">I'm Maya, a solo travel creator. My content is all about women traveling solo, and showing my audience where to stay is a big part of it. Every pin is a place I've stayed and featured.</p>
+      <div class="stats">
+        <div><b>120K+</b><span>followers</span></div>
+        <div><b>50M+</b><span>views</span></div>
+        <div><b id="nStays">16</b><span>stays featured</span></div>
+        <div><b id="nCountries">9</b><span>countries</span></div>
+      </div>
+    </div>
+    <div id="map" role="img" aria-label="World map with a pin for each stay"></div>
+  </div>
+</section>
+
+<section class="section" id="stays" style="padding-top:24px">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">The stays</p>
+      <h2>Every stay, by region</h2>
+      <p>Hostels, surf camps, yoga retreats, yurts and mountain guesthouses. Tap a pin on the map or pick a region.</p>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="section band">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Paid collabs</p>
+      <h2>Made for Hostelworld</h2>
+      <p>Videos I made for Hostelworld about hostel life and the features backpackers use to meet each other.</p>
+    </div>
+    <div class="hw">
+      <a class="thumb" href="https://www.instagram.com/reel/DGdHhzHRNCA/" target="_blank" rel="noopener" aria-label="Watch the Hostelworld group chats reel on Instagram">
+        <img src="/images/hostel-final.jpg" alt="Maya talking to camera outdoors, holding a mic, in a video for Hostelworld" loading="lazy">
+        <span class="place">Travel hack: group chats<small>Hostelworld</small></span>
+        <span class="watch">▶ Watch</span>
+      </a>
+      <div class="hw-list">
+        <a class="hw-card" href="https://www.instagram.com/reel/DGdHhzHRNCA/" target="_blank" rel="noopener">
+          <p class="meta" style="color:#E8C9B6">Paid collab</p>
+          <h3>Group chats</h3>
+          <p>How Hostelworld's group chats help solo travelers meet people and share rides before they even arrive.</p>
+          <span class="textlink">Watch on Instagram</span>
+        </a>
+        <a class="hw-card" href="https://www.instagram.com/reel/DKwcb6QspA3/" target="_blank" rel="noopener">
+          <p class="meta" style="color:#E8C9B6">Paid collab</p>
+          <h3>Travel Plans</h3>
+          <p>Hostelworld's feature for sharing your upcoming trip and seeing who else is going.</p>
+          <span class="textlink">Watch on Instagram</span>
+        </a>
+      </div>
+    </div>
+    <div class="logos" aria-label="Travel brands I've created for">
+      <img src="/images/hostelworld.png" alt="Hostelworld" style="height:26px">
+      <img src="/images/booking.png" alt="Booking.com" style="height:22px">
+      <img src="/images/worldpackers.png" alt="Worldpackers" style="height:28px">
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Working together</p>
+      <h2>What a stay collab looks like</h2>
+    </div>
+    <div class="steps">
+      <div><h3>A Reel and TikTok</h3><p>A video showing your space and the vibe, posted to my Instagram and TikTok.</p></div>
+      <div><h3>Stories while I'm there</h3><p>Real moments from my stay, with your tag and location.</p></div>
+      <div><h3>The video is yours too</h3><p>Use it on your own channels and website.</p></div>
+      <div><h3>Open to more</h3><p>A tour, an event or an activity you'd like to highlight.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <p class="eyebrow">Hostels and accommodations</p>
+    <h2>Let's feature your place.</h2>
+    <p>Email me and I'll send over my media kit.</p>
+    <a class="email" href="mailto:mayarey.tiktok@gmail.com?subject=Stay%20collab">mayarey.tiktok@gmail.com</a>
+    <nav class="socials" aria-label="Social">
+      <a href="https://www.instagram.com/mayarey_/" target="_blank" rel="noopener">Instagram @mayarey_</a>
+      <a href="https://www.instagram.com/rey.ontheway/" target="_blank" rel="noopener">Instagram @rey.ontheway</a>
+      <a href="https://www.tiktok.com/@mayareyrey" target="_blank" rel="noopener">TikTok @mayareyrey</a>
+    </nav>
+  </div>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/js/jsvectormap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/maps/world.js"></script>
+<script>
+{
+const ig = id => `https://www.instagram.com/reel/${id}/`;
+const stays = [
+  {name:"Elsewhere Surf Camp", type:"Surf camp", city:"Canggu", country:"Indonesia", cc:"ID", region:"South & Southeast Asia", at:[-8.65,115.13], img:"elsewhere", url:ig("DNiX24QNoXz")},
+  {name:"Shanti Toya Yoga", type:"Yoga retreat", city:"Ubud", country:"Indonesia", cc:"ID", region:"South & Southeast Asia", at:[-8.51,115.26], img:"shanti-toya", url:ig("DL_YrMGIYIL")},
+  {name:"The Hidden Tribe", type:"Hostel", city:"Manali", country:"India", cc:"IN", region:"South & Southeast Asia", at:[32.24,77.19], img:"hidden-tribe", url:ig("DJjIHfzJq9p")},
+  {name:"Evolve Dharamkot", type:"Hostel", city:"Dharamshala", country:"India", cc:"IN", region:"South & Southeast Asia", at:[32.25,76.33], img:"evolve", url:ig("DIZShkSpEZ-")},
+  {name:"The $5 stay in Pulga", type:"Guesthouse", city:"Pulga", country:"India", cc:"IN", region:"South & Southeast Asia", at:[32.0,77.44], img:"pulga", url:ig("DIQMHuVscou")},
+  {name:"The Funky Monkey Hostel", type:"Hostel", city:"Goa", country:"India", cc:"IN", region:"South & Southeast Asia", at:[15.58,73.74], img:"funky-monkey", url:ig("DGfM0rlOexQ")},
+  {name:"Bappa's Place", type:"Hostel", city:"Hiriketiya", country:"Sri Lanka", cc:"LK", region:"South & Southeast Asia", at:[5.96,80.7], img:"bappas-place", url:ig("DF5NmwtNKxM")},
+  {name:"Kai Makai", type:"Hostel", city:"Unawatuna", country:"Sri Lanka", cc:"LK", region:"South & Southeast Asia", at:[6.01,80.25], img:"kai-makai", url:ig("DFXboKssJgU")},
+  {name:"Hummus Hostel", type:"Hostel", city:"Hikkaduwa", country:"Sri Lanka", cc:"LK", region:"South & Southeast Asia", at:[6.14,80.1], img:"hummus-hostel", url:ig("DFSKmVCN_RJ")},
+  {name:"Original Backpackers", type:"Hostel", city:"Seoul", country:"South Korea", cc:"KR", region:"East Asia", at:[37.57,126.99], img:"original-backpackers", url:ig("DKyBIm1B28y")},
+  {name:"LDK Tokyo Hostel", type:"Hostel", city:"Tokyo", country:"Japan", cc:"JP", region:"East Asia", at:[35.68,139.77], img:"ldk-tokyo", url:ig("DgIVal9AYTx")},
+  {name:"Liuqiu Dive", type:"Dive stay", city:"Xiao Liuqiu", country:"Taiwan", cc:"TW", region:"East Asia", at:[22.34,120.37], img:"liuqiu-dive", url:ig("DLSgVHypKi4")},
+  {name:"Kel-Suu Lake yurt camp", type:"Yurt camp", city:"Kel-Suu", country:"Kyrgyzstan", cc:"KG", region:"Central Asia & the Caucasus", at:[40.98,75.15], img:"kel-suu-yurt", url:ig("Ddr2c2ngWzY")},
+  {name:"Luxx Aparts", type:"Apartments", city:"Bishkek", country:"Kyrgyzstan", cc:"KG", region:"Central Asia & the Caucasus", at:[42.87,74.59], img:"luxx-aparts", url:ig("Dc3CEiLKNP3")},
+  {name:"Jimsher Naveriani Guesthouse", type:"Mountain guesthouse", city:"Svaneti", country:"Georgia", cc:"GE", region:"Central Asia & the Caucasus", at:[43.04,42.73], img:"jimsher", url:ig("DgSg_HMoEVv")},
+  {name:"St Christopher's Inns", type:"Paid stay feature", city:"Vienna", country:"Austria", cc:"AT", region:"Europe", at:[48.2,16.37], img:"st-christophers", url:"https://www.tiktok.com/@mayareyrey/video/7314698317022104833"}
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const countries = [...new Set(stays.map(s => s.cc))];
+document.getElementById("nStays").textContent = stays.length;
+document.getElementById("nCountries").textContent = countries.length;
+
+const regions = ["All", ...new Set(stays.map(s => s.region))];
+let current = "All";
+const chips = document.getElementById("chips"), grid = document.getElementById("grid");
+const drawChips = () => chips.innerHTML = regions.map(r => `<button type="button" data-r="${esc(r)}" aria-pressed="${r===current}">${esc(r)}</button>`).join("");
+const drawGrid = () => grid.innerHTML = stays.map((s,i) => ({s,i})).filter(({s}) => current==="All" || s.region===current).map(({s,i}) => {
+  const where = s.url.includes("tiktok") ? "TikTok" : "Instagram";
+  return `<article class="item" id="stay-${i}">
+    <a class="thumb" href="${esc(s.url)}" target="_blank" rel="noopener" aria-label="Watch the ${esc(s.name)} video on ${where}">
+      <img src="/images/hostels/${esc(s.img)}.jpg" alt="Maya at ${esc(s.name)}, ${esc(s.city)}" loading="lazy" width="600" height="750">
+      <span class="place">${esc(s.city)}<small>${esc(s.country)}</small></span>
+      <span class="watch">▶ Watch</span>
+    </a>
+    <p class="meta">${esc(s.type)}</p>
+    <h3>${esc(s.name)}</h3>
+    <a class="textlink" href="${esc(s.url)}" target="_blank" rel="noopener">Watch on ${where}</a>
+  </article>`;}).join("");
+chips.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; current = b.dataset.r; drawChips(); drawGrid(); });
+drawChips(); drawGrid();
+
+try {
+  new jsVectorMap({
+    selector: "#map", map: "world", zoomButtons: true, zoomOnScroll: false,
+    backgroundColor: "transparent",
+    focusOn: { regions: countries, animate: false },
+    selectedRegions: countries,
+    regionStyle: { initial: { fill: "#E3CDBE", stroke: "#F1E2D8", strokeWidth: .5 }, hover: { fillOpacity: 1, cursor: "default" }, selected: { fill: "#CDAE9A" } },
+    markers: stays.map(s => ({ name: `${s.name} · ${s.city}, ${s.country}`, coords: s.at })),
+    markerStyle: { initial: { fill: "#9B1B30", stroke: "#FAF5F0", strokeWidth: 2, r: 6 }, hover: { fill: "#2B1A14", cursor: "pointer" } },
+    onMarkerClick(e, i) {
+      if (current !== "All") { current = "All"; drawChips(); drawGrid(); }
+      const el = document.getElementById("stay-" + i);
+      if (!el) return;
+      el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "center" });
+      el.classList.add("hit"); setTimeout(() => el.classList.remove("hit"), 1800);
+    }
+  });
+} catch (err) { document.getElementById("map").style.display = "none"; }
+}
+</script>
+</body>
+</html>
