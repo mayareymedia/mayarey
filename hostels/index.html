@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hostels and stays | Maya Rey</title>
-<meta name="description" content="Hostels, camps and guesthouses filmed by solo travel creator Maya Rey, across Asia, the Caucasus and Europe. Stay collabs for hostels and accommodations.">
-<meta property="og:title" content="Hostels and stays | Maya Rey">
-<meta property="og:description" content="16 stays filmed across 9 countries. Stay collabs for hostels and accommodations.">
+<title>Hostels and experiences | Maya Rey</title>
+<meta name="description" content="Hostels and experiences filmed by solo travel creator Maya Rey across 50+ countries. Collabs for hostels, accommodations and experiences.">
+<meta property="og:title" content="Hostels and experiences | Maya Rey">
+<meta property="og:description" content="Hostels and experiences filmed across 50+ countries. Collabs for hostels, accommodations and experiences.">
 <meta property="og:image" content="https://mayarey.vercel.app/images/og-image.jpg?v=2">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#FAF5F0">
@@ -130,14 +130,13 @@ a{color:var(--accent)}
 <section class="hero">
   <div class="wrap">
     <div>
-      <p class="eyebrow">Hostels and stays</p>
-      <h1>Hostels, camps and guesthouses I've filmed</h1>
-      <p class="hero-intro">I'm Maya, a solo travel creator. My content is all about women traveling solo, and showing my audience where to stay is a big part of it. Every pin is a place I've stayed and featured.</p>
+      <p class="eyebrow">Hostels and experiences</p>
+      <h1>The hostels and experiences I've filmed</h1>
+      <p class="hero-intro">I'm Maya, a solo travel creator. My content is all about women traveling solo, and showing my audience where to stay and what to do is a big part of it. Every pin is a place I've featured.</p>
       <div class="stats">
         <div><b>120K+</b><span>followers</span></div>
         <div><b>50M+</b><span>views</span></div>
-        <div><b id="nStays">16</b><span>stays featured</span></div>
-        <div><b id="nCountries">9</b><span>countries</span></div>
+        <div><b>50+</b><span>countries</span></div>
       </div>
     </div>
     <div id="map" role="img" aria-label="World map with a pin for each stay"></div>
@@ -147,9 +146,9 @@ a{color:var(--accent)}
 <section class="section" id="stays" style="padding-top:24px">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">The stays</p>
-      <h2>Every stay, by region</h2>
-      <p>Hostels, surf camps, yoga retreats, yurts and mountain guesthouses. Tap a pin on the map or pick a region.</p>
+      <p class="eyebrow">The places</p>
+      <h2>Hostels and experiences, by region</h2>
+      <p>Party hostels, surf camps, yoga retreats, dive days, yurts and mountain guesthouses. Tap a pin on the map or pick a region.</p>
     </div>
     <div class="chips" id="chips"></div>
     <div class="grid" id="grid"></div>
@@ -165,7 +164,7 @@ a{color:var(--accent)}
     </div>
     <div class="hw">
       <a class="thumb" href="https://www.instagram.com/reel/DGdHhzHRNCA/" target="_blank" rel="noopener" aria-label="Watch the Hostelworld group chats reel on Instagram">
-        <img src="/images/hostel-final.jpg" alt="Maya talking to camera outdoors, holding a mic, in a video for Hostelworld" loading="lazy">
+        <img src="/images/hostels/hw-group-chats.jpg" alt="Maya talking to camera outdoors, holding a mic, in a video for Hostelworld" loading="lazy">
         <span class="place">Travel hack: group chats<small>Hostelworld</small></span>
         <span class="watch">▶ Watch</span>
       </a>
@@ -196,7 +195,7 @@ a{color:var(--accent)}
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">Working together</p>
-      <h2>What a stay collab looks like</h2>
+      <h2>What a collab looks like</h2>
     </div>
     <div class="steps">
       <div><h3>A Reel and TikTok</h3><p>A video showing your space and the vibe, posted to my Instagram and TikTok.</p></div>
@@ -209,7 +208,7 @@ a{color:var(--accent)}
 
 <section id="contact" class="contact">
   <div class="wrap">
-    <p class="eyebrow">Hostels and accommodations</p>
+    <p class="eyebrow">Hostels, stays and experiences</p>
     <h2>Let's feature your place.</h2>
     <p>Email me and I'll send over my media kit.</p>
     <a class="email" href="mailto:mayarey.tiktok@gmail.com?subject=Stay%20collab">mayarey.tiktok@gmail.com</a>
@@ -236,10 +235,11 @@ const stays = [
   {name:"The Funky Monkey Hostel", type:"Hostel", city:"Goa", country:"India", cc:"IN", region:"South & Southeast Asia", at:[15.58,73.74], img:"funky-monkey", url:ig("DGfM0rlOexQ")},
   {name:"Bappa's Place", type:"Hostel", city:"Hiriketiya", country:"Sri Lanka", cc:"LK", region:"South & Southeast Asia", at:[5.96,80.7], img:"bappas-place", url:ig("DF5NmwtNKxM")},
   {name:"Kai Makai", type:"Hostel", city:"Unawatuna", country:"Sri Lanka", cc:"LK", region:"South & Southeast Asia", at:[6.01,80.25], img:"kai-makai", url:ig("DFXboKssJgU")},
+  {name:"Slumber Party Hostel", type:"Party hostel", city:"Koh Tao", country:"Thailand", cc:"TH", region:"South & Southeast Asia", at:[10.1,99.83], img:"slumber-party", url:"https://www.tiktok.com/@mayareyrey/video/7206205384111967490"},
   {name:"Hummus Hostel", type:"Hostel", city:"Hikkaduwa", country:"Sri Lanka", cc:"LK", region:"South & Southeast Asia", at:[6.14,80.1], img:"hummus-hostel", url:ig("DFSKmVCN_RJ")},
   {name:"Original Backpackers", type:"Hostel", city:"Seoul", country:"South Korea", cc:"KR", region:"East Asia", at:[37.57,126.99], img:"original-backpackers", url:ig("DKyBIm1B28y")},
   {name:"LDK Tokyo Hostel", type:"Hostel", city:"Tokyo", country:"Japan", cc:"JP", region:"East Asia", at:[35.68,139.77], img:"ldk-tokyo", url:ig("DgIVal9AYTx")},
-  {name:"Liuqiu Dive", type:"Dive stay", city:"Xiao Liuqiu", country:"Taiwan", cc:"TW", region:"East Asia", at:[22.34,120.37], img:"liuqiu-dive", url:ig("DLSgVHypKi4")},
+  {name:"Liuqiu Dive", type:"Scuba diving", city:"Xiao Liuqiu", country:"Taiwan", cc:"TW", region:"East Asia", at:[22.34,120.37], img:"liuqiu-dive", url:ig("DLSgVHypKi4")},
   {name:"Kel-Suu Lake yurt camp", type:"Yurt camp", city:"Kel-Suu", country:"Kyrgyzstan", cc:"KG", region:"Central Asia & the Caucasus", at:[40.98,75.15], img:"kel-suu-yurt", url:ig("Ddr2c2ngWzY")},
   {name:"Luxx Aparts", type:"Apartments", city:"Bishkek", country:"Kyrgyzstan", cc:"KG", region:"Central Asia & the Caucasus", at:[42.87,74.59], img:"luxx-aparts", url:ig("Dc3CEiLKNP3")},
   {name:"Jimsher Naveriani Guesthouse", type:"Mountain guesthouse", city:"Svaneti", country:"Georgia", cc:"GE", region:"Central Asia & the Caucasus", at:[43.04,42.73], img:"jimsher", url:ig("DgSg_HMoEVv")},
@@ -247,8 +247,6 @@ const stays = [
 ];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const countries = [...new Set(stays.map(s => s.cc))];
-document.getElementById("nStays").textContent = stays.length;
-document.getElementById("nCountries").textContent = countries.length;
 
 const regions = ["All", ...new Set(stays.map(s => s.region))];
 let current = "All";
