@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/hostels", "destination": "/travel", "permanent": true },
+    { "source": "/hostels/", "destination": "/travel", "permanent": true }
+  ]
+}

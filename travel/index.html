@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hostels and experiences | Maya Rey</title>
+<title>Travel: stays and experiences | Maya Rey</title>
 <meta name="description" content="Hostels and experiences filmed by solo travel creator Maya Rey across 50+ countries. Collabs for hostels, accommodations and experiences.">
-<meta property="og:title" content="Hostels and experiences | Maya Rey">
+<meta property="og:title" content="Travel: stays and experiences | Maya Rey">
 <meta property="og:description" content="Hostels and experiences filmed across 50+ countries. Collabs for hostels, accommodations and experiences.">
 <meta property="og:image" content="https://mayarey.vercel.app/images/og-image.jpg?v=2">
 <meta property="og:type" content="website">
@@ -59,7 +59,10 @@ a{color:var(--accent)}
 .section-head p{color:var(--muted);font-size:16px}
 
 /* Region chips */
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+#chips{margin-bottom:28px}
+#kinds button{font-size:16px;min-height:48px;padding:0 22px}
+#kinds button[aria-pressed=true]{background:var(--accent);border-color:var(--accent)}
 .chips button{font:inherit;font-size:15px;font-weight:700;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 
@@ -130,8 +133,8 @@ a{color:var(--accent)}
 <section class="hero">
   <div class="wrap">
     <div>
-      <p class="eyebrow">Hostels and experiences</p>
-      <h1>The hostels and experiences I've filmed</h1>
+      <p class="eyebrow">Stays and experiences</p>
+      <h1>Where I've stayed and what I've done</h1>
       <p class="hero-intro">I'm Maya, a solo travel creator. My content is all about women traveling solo, and showing my audience where to stay and what to do is a big part of it. Every pin is a place I've featured.</p>
       <div class="stats">
         <div><b>120K+</b><span>followers</span></div>
@@ -147,10 +150,11 @@ a{color:var(--accent)}
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">The places</p>
-      <h2>Hostels and experiences, by region</h2>
-      <p>Party hostels, surf camps, yoga retreats, dive days, yurts and mountain guesthouses. Tap a pin on the map or pick a region.</p>
+      <h2>Hostels, stays and experiences</h2>
+      <p>Party hostels, surf camps, yoga retreats, yurts, mountain guesthouses, dive days and more. Tap a pin on the map, or filter by type and region.</p>
     </div>
-    <div class="chips" id="chips"></div>
+    <div class="chips" id="kinds" aria-label="Type"></div>
+    <div class="chips" id="chips" aria-label="Region"></div>
     <div class="grid" id="grid"></div>
   </div>
 </section>
@@ -239,7 +243,7 @@ const stays = [
   {name:"Hummus Hostel", type:"Hostel", city:"Hikkaduwa", country:"Sri Lanka", cc:"LK", region:"South & Southeast Asia", at:[6.14,80.1], img:"hummus-hostel", url:ig("DFSKmVCN_RJ")},
   {name:"Original Backpackers", type:"Hostel", city:"Seoul", country:"South Korea", cc:"KR", region:"East Asia", at:[37.57,126.99], img:"original-backpackers", url:ig("DKyBIm1B28y")},
   {name:"LDK Tokyo Hostel", type:"Hostel", city:"Tokyo", country:"Japan", cc:"JP", region:"East Asia", at:[35.68,139.77], img:"ldk-tokyo", url:ig("DgIVal9AYTx")},
-  {name:"Liuqiu Dive", type:"Scuba diving", city:"Xiao Liuqiu", country:"Taiwan", cc:"TW", region:"East Asia", at:[22.34,120.37], img:"liuqiu-dive", url:ig("DLSgVHypKi4")},
+  {name:"Liuqiu Dive", kind:"Experiences", type:"Scuba diving", city:"Xiao Liuqiu", country:"Taiwan", cc:"TW", region:"East Asia", at:[22.34,120.37], img:"liuqiu-dive", url:ig("DLSgVHypKi4")},
   {name:"Kel-Suu Lake yurt camp", type:"Yurt camp", city:"Kel-Suu", country:"Kyrgyzstan", cc:"KG", region:"Central Asia & the Caucasus", at:[40.98,75.15], img:"kel-suu-yurt", url:ig("Ddr2c2ngWzY")},
   {name:"Luxx Aparts", type:"Apartments", city:"Bishkek", country:"Kyrgyzstan", cc:"KG", region:"Central Asia & the Caucasus", at:[42.87,74.59], img:"luxx-aparts", url:ig("Dc3CEiLKNP3")},
   {name:"Jimsher Naveriani Guesthouse", type:"Mountain guesthouse", city:"Svaneti", country:"Georgia", cc:"GE", region:"Central Asia & the Caucasus", at:[43.04,42.73], img:"jimsher", url:ig("DgSg_HMoEVv")},
@@ -249,10 +253,14 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 const countries = [...new Set(stays.map(s => s.cc))];
 
 const regions = ["All", ...new Set(stays.map(s => s.region))];
-let current = "All";
+let current = "All", kind = "All";
+const kinds = ["All","Stays","Experiences"];
+const kindsEl = document.getElementById("kinds");
+const drawKinds = () => kindsEl.innerHTML = kinds.map(k => `<button type="button" data-k="${k}" aria-pressed="${k===kind}">${k}</button>`).join("");
+kindsEl.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; kind = b.dataset.k; drawKinds(); drawGrid(); });
 const chips = document.getElementById("chips"), grid = document.getElementById("grid");
 const drawChips = () => chips.innerHTML = regions.map(r => `<button type="button" data-r="${esc(r)}" aria-pressed="${r===current}">${esc(r)}</button>`).join("");
-const drawGrid = () => grid.innerHTML = stays.map((s,i) => ({s,i})).filter(({s}) => current==="All" || s.region===current).map(({s,i}) => {
+const drawGrid = () => grid.innerHTML = stays.map((s,i) => ({s,i})).filter(({s}) => (current==="All" || s.region===current) && (kind==="All" || (s.kind||"Stays")===kind)).map(({s,i}) => {
   const where = s.url.includes("tiktok") ? "TikTok" : "Instagram";
   return `<article class="item" id="stay-${i}">
     <a class="thumb" href="${esc(s.url)}" target="_blank" rel="noopener" aria-label="Watch the ${esc(s.name)} video on ${where}">
@@ -263,9 +271,9 @@ const drawGrid = () => grid.innerHTML = stays.map((s,i) => ({s,i})).filter(({s})
     <p class="meta">${esc(s.type)}</p>
     <h3>${esc(s.name)}</h3>
     <a class="textlink" href="${esc(s.url)}" target="_blank" rel="noopener">Watch on ${where}</a>
-  </article>`;}).join("");
+  </article>`;}).join("") || `<p style="color:var(--muted)">Nothing here yet for this filter.</p>`;
 chips.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; current = b.dataset.r; drawChips(); drawGrid(); });
-drawChips(); drawGrid();
+drawKinds(); drawChips(); drawGrid();
 
 try {
   new jsVectorMap({
@@ -277,7 +285,7 @@ try {
     markers: stays.map(s => ({ name: `${s.name} · ${s.city}, ${s.country}`, coords: s.at })),
     markerStyle: { initial: { fill: "#9B1B30", stroke: "#FAF5F0", strokeWidth: 2, r: 6 }, hover: { fill: "#2B1A14", cursor: "pointer" } },
     onMarkerClick(e, i) {
-      if (current !== "All") { current = "All"; drawChips(); drawGrid(); }
+      if (current !== "All" || kind !== "All") { current = "All"; kind = "All"; drawKinds(); drawChips(); drawGrid(); }
       const el = document.getElementById("stay-" + i);
       if (!el) return;
       el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "center" });
