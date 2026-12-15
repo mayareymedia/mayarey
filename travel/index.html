@@ -247,10 +247,11 @@ const stays = [
   {name:"Kel-Suu Lake yurt camp", type:"Yurt camp", city:"Kel-Suu", country:"Kyrgyzstan", cc:"KG", region:"Central Asia & the Caucasus", at:[40.98,75.15], img:"kel-suu-yurt", url:ig("Ddr2c2ngWzY")},
   {name:"Luxx Aparts", type:"Apartments", city:"Bishkek", country:"Kyrgyzstan", cc:"KG", region:"Central Asia & the Caucasus", at:[42.87,74.59], img:"luxx-aparts", url:ig("Dc3CEiLKNP3")},
   {name:"Jimsher Naveriani Guesthouse", type:"Mountain guesthouse", city:"Svaneti", country:"Georgia", cc:"GE", region:"Central Asia & the Caucasus", at:[43.04,42.73], img:"jimsher", url:ig("DgSg_HMoEVv")},
+  {name:"Jerusalem city guide", kind:"Experiences", type:"City guide", city:"Jerusalem", country:"", cc:"", region:"Middle East", at:[31.78,35.22], img:"jerusalem", url:"https://www.tiktok.com/@mayareyrey/video/7248548733141519618"},
   {name:"St Christopher's Inns", type:"Paid stay feature", city:"Vienna", country:"Austria", cc:"AT", region:"Europe", at:[48.2,16.37], img:"st-christophers", url:"https://www.tiktok.com/@mayareyrey/video/7314698317022104833"}
 ];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const countries = [...new Set(stays.map(s => s.cc))];
+const countries = [...new Set(stays.map(s => s.cc).filter(Boolean))];
 
 const regions = ["All", ...new Set(stays.map(s => s.region))];
 let current = "All", kind = "All";
@@ -265,7 +266,7 @@ const drawGrid = () => grid.innerHTML = stays.map((s,i) => ({s,i})).filter(({s})
   return `<article class="item" id="stay-${i}">
     <a class="thumb" href="${esc(s.url)}" target="_blank" rel="noopener" aria-label="Watch the ${esc(s.name)} video on ${where}">
       <img src="/images/hostels/${esc(s.img)}.jpg" alt="Maya at ${esc(s.name)}, ${esc(s.city)}" loading="lazy" width="600" height="750">
-      <span class="place">${esc(s.city)}<small>${esc(s.country)}</small></span>
+      <span class="place">${esc(s.city)}${s.country ? `<small>${esc(s.country)}</small>` : ""}</span>
       <span class="watch">▶ Watch</span>
     </a>
     <p class="meta">${esc(s.type)}</p>
@@ -282,7 +283,7 @@ try {
     focusOn: { regions: countries, animate: false },
     selectedRegions: countries,
     regionStyle: { initial: { fill: "#E3CDBE", stroke: "#F1E2D8", strokeWidth: .5 }, hover: { fillOpacity: 1, cursor: "default" }, selected: { fill: "#CDAE9A" } },
-    markers: stays.map(s => ({ name: `${s.name} · ${s.city}, ${s.country}`, coords: s.at })),
+    markers: stays.map(s => ({ name: `${s.name} · ${[s.city, s.country].filter(Boolean).join(", ")}`, coords: s.at })),
     markerStyle: { initial: { fill: "#9B1B30", stroke: "#FAF5F0", strokeWidth: 2, r: 6 }, hover: { fill: "#2B1A14", cursor: "pointer" } },
     onMarkerClick(e, i) {
       if (current !== "All" || kind !== "All") { current = "All"; kind = "All"; drawKinds(); drawChips(); drawGrid(); }
